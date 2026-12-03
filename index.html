@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Moto Power">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>MOTO POWER ENGINEERING BY XATZHS</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#171719;--panel2:#202023;--red:#e53935;--muted:#a5a5aa;--line:#343438}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 16px;background:linear-gradient(145deg,#191919,#080808);border-bottom:1px solid #3a1717}
+.brand{font-weight:950;letter-spacing:1.5px;font-size:26px;line-height:1}.brand span{display:block;color:var(--red);font-size:18px;letter-spacing:4px;margin-top:5px}.by{font-size:11px;color:#aaa;letter-spacing:3px;margin-top:6px}
+main{padding:16px;max-width:760px;margin:auto}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.8px;margin:6px 0 12px}
+h1{font-size:23px;margin:5px 0 14px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;min-height:110px;text-align:left;color:#fff}
+.tile b{display:block;margin:8px 0 4px}.tile small,.muted{color:var(--muted);font-size:12px;line-height:1.45}
+.icon{font-size:23px;color:var(--red)}
+label{display:block;color:#ddd;font-size:13px;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #45454a;border-radius:10px;background:#101012;color:#fff;font-size:16px}
+button{border:0;border-radius:11px;padding:12px 14px;background:var(--red);color:white;font-weight:750;font-size:14px;cursor:pointer}
+button.secondary{background:#303035;border:1px solid #49494e}button.full{width:100%;margin-top:12px}
+.result{font-size:29px;font-weight:900;color:#ff5550;margin:5px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border:0}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#151517;border-top:1px solid #39393d;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#aaa;padding:7px 2px;font-size:11px}nav button.active{color:#ff5550}nav button span{display:block;font-size:19px;margin-bottom:3px}
+.view{display:none}.view.active{display:block}
+.model{padding:13px 0;border-bottom:1px solid var(--line)}.model:last-child{border:0}.model button{float:right;padding:8px 10px}
+.pill{display:inline-block;color:#ff7772;background:#351817;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800}
+.notice{border-left:3px solid var(--red);padding:10px 12px;background:#211617;border-radius:8px;color:#ddd;font-size:12px;line-height:1.5}
+small{color:var(--muted)}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MOTO POWER<span>ENGINEERING</span></div>
+  <div class="by">BY XATZHS · 4-STROKE ENGINE LAB</div>
+</header>
+<main>
+<section id="home" class="view active">
+  <div class="eyebrow">TECHNICAL WORKSHOP · 4T</div>
+  <h1>Καλώς ήρθες στο εργαστήριο</h1>
+  <div class="grid">
+    <button class="tile" onclick="show('calc')"><span class="icon">∑</span><b>Υπολογιστές</b><small>Κυβισμός και στατική συμπίεση</small></button>
+    <button class="tile" onclick="show('engines')"><span class="icon">⚙</span><b>Βάση κινητήρων</b><small>Μοντέλα και τεχνικά στοιχεία</small></button>
+    <button class="tile" onclick="show('saved')"><span class="icon">▣</span><b>Τα setup μου</b><small>Αποθήκευση μετρήσεων στη συσκευή</small></button>
+    <button class="tile" onclick="show('fuel')"><span class="icon">⛽</span><b>Καύσιμα</b><small>Οκτάνια και συμπίεση</small></button>
+  </div>
+  <div class="card"><h3>Σημαντικό</h3><div class="notice">Οι υπολογισμοί είναι γεωμετρικοί και εκπαιδευτικοί. Δεν αποτελούν οδηγίες βελτίωσης ούτε εγγύηση ασφαλούς λειτουργίας. Για πραγματικές μετρήσεις, προδιαγραφές και μηχανικές εργασίες χρειάζεται έλεγχος από εξειδικευμένο μηχανικό.</div></div>
+  <div class="card"><h3>Λειτουργία χωρίς ίντερνετ</h3><p class="muted">Μετά την πρώτη εγκατάσταση και φόρτωση από σύνδεση, η εφαρμογή και οι βασικοί υπολογισμοί θα είναι διαθέσιμοι offline. Τα αποθηκευμένα setup μένουν στη συγκεκριμένη συσκευή.</p></div>
+</section>
+
+<section id="calc" class="view">
+  <div class="eyebrow">ENGINE CALCULATORS</div><h1>Υπολογιστές κινητήρα</h1>
+  <div class="card">
+    <h2>Κυβισμός & στατική συμπίεση</h2>
+    <label>Διάμετρος πιστονιού (mm)</label><input id="bore" type="number" step="any" value="53">
+    <label>Διαδρομή στροφάλου (mm)</label><input id="stroke" type="number" step="any" value="56">
+    <label>Όγκος θαλάμου κεφαλής (cc)</label><input id="chamber" type="number" step="any" value="18">
+    <label>Διάμετρος οπής φλάντζας (mm)</label><input id="gbore" type="number" step="any" value="56">
+    <label>Πάχος φλάντζας (mm)</label><input id="gthick" type="number" step="any" value="0.5">
+    <label>Deck clearance (mm)</label><input id="deck" type="number" step="any" value="0">
+    <label>Όγκος πιστονιού (cc) — θετικό για κοιλότητα, αρνητικό για θόλο</label><input id="piston" type="number" step="any" value="0">
+    <button class="full" onclick="calculate()">Υπολόγισε</button>
+    <div id="calcResult" class="card hidden" style="margin-top:14px">
+      <small>ΚΥΒΙΣΜΟΣ</small><div class="result" id="cc">—</div>
+      <div class="row"><span>Όγκος φλάντζας</span><b id="gasketVol">—</b></div>
+      <div class="row"><span>Συνολικός όγκος στο ΑΝΣ</span><b id="clearanceVol">—</b></div>
+      <small>ΣΤΑΤΙΚΗ ΣΧΕΣΗ ΣΥΜΠΙΕΣΗΣ</small><div class="result" id="cr">—</div>
+    </div>
+    <p class="muted">Τύπος κυβισμού: π/4 × διάμετρος² × διαδρομή. Η σχέση συμπίεσης είναι (όγκος σάρωσης + όγκος στο ΑΝΣ) / όγκος στο ΑΝΣ.</p>
+  </div>
+</section>
+
+<section id="engines" class="view">
+  <div class="eyebrow">ENGINE DATABASE</div><h1>Βάση κινητήρων</h1>
+  <input id="search" placeholder="Αναζήτηση μοντέλου..." oninput="filterModels()">
+  <div class="card" id="modelList"></div>
+  <div class="notice">Οι τιμές με ένδειξη «ανά έκδοση» ή «προς επιβεβαίωση» δεν είναι επιβεβαιωμένες εργοστασιακές προδιαγραφές. Χρειάζεται ακριβές έτος, αγορά και κωδικός κινητήρα.</div>
+</section>
+
+<section id="saved" class="view">
+  <div class="eyebrow">MY BUILDS</div><h1>Τα setup μου</h1>
+  <div class="card">
+    <label>Όνομα setup</label><input id="setupName" placeholder="π.χ. Astrea 53x56">
+    <button class="full" onclick="saveSetup()">Αποθήκευση τρεχουσών μετρήσεων</button>
+  </div>
+  <div class="card" id="savedList"><p class="muted">Δεν υπάρχουν αποθηκευμένα setup.</p></div>
+</section>
+
+<section id="fuel" class="view">
+  <div class="eyebrow">FUEL & COMPRESSION</div><h1>Καύσιμα και συμπίεση</h1>
+  <div class="card"><h3>Τι σημαίνουν τα οκτάνια;</h3><p class="muted">Ο αριθμός RON περιγράφει την αντοχή του καυσίμου στην κρουστική καύση. Δεν αντιστοιχεί σε μία συγκεκριμένη ή «ασφαλή» σχέση συμπίεσης.</p></div>
+  <div class="card"><h3>Στατική και δυναμική συμπίεση</h3><p class="muted">Η στατική σχέση είναι γεωμετρικός λόγος όγκων. Η δυναμική συμπίεση επηρεάζεται και από τον χρονισμό κλεισίματος της βαλβίδας εισαγωγής.</p></div>
+  <div class="card"><h3>Επιλογή καυσίμου</h3><p class="muted">Ακολούθησε το εγχειρίδιο του ακριβούς μοντέλου για τον ελάχιστο αριθμό οκτανίων. Η καταλληλότητα εξαρτάται επίσης από τη σχεδίαση του θαλάμου, τη θερμοκρασία, την ανάφλεξη και το φορτίο.</p></div>
+  <div class="notice">Δεν υπάρχει γενικός πίνακας που να εγγυάται ασφαλή συμπίεση μόνο από τα 95, 98 ή 100 RON. Οι αλλαγές κινητήρα απαιτούν έλεγχο από εξειδικευμένο μηχανικό.</div>
+</section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Αρχική</button>
+<button data-page="calc" onclick="show('calc')"><span>∑</span>Υπολογιστές</button>
+<button data-page="engines" onclick="show('engines')"><span>⚙</span>Κινητήρες</button>
+<button data-page="saved" onclick="show('saved')"><span>▣</span>Τα setup</button>
+</nav>
+<script>
+const engines=[
+["Honda Astrea Grand 100","Honda","109 cc σε συγκεκριμένη νεότερη έκδοση","50 × 55,6 mm σε συγκεκριμένη έκδοση","9:1 σε συγκεκριμένη έκδοση","Επιβεβαίωσε έτος και κωδικό κινητήρα."],
+["Yamaha Crypton X 135","Yamaha","135 cc","54 × 58 mm","10,9:1","Στοιχεία συγκεκριμένης έκδοσης· έλεγξε εγχειρίδιο."],
+["Kawasaki Z125","Kawasaki","125 cc","58 × 47,2 mm","11,7:1","Το Z125 είναι Kawasaki, όχι Yamaha."],
+["Honda Z125 Monkey","Honda","125 cc","52,4 × 57,9 mm","9,3:1","Διαφορετικό μοντέλο από το Kawasaki Z125."],
+["Honda GLX 50","Honda","Προς επιβεβαίωση","Προς επιβεβαίωση","Προς επιβεβαίωση","Απαιτείται έτος και κωδικός κινητήρα."],
+["Honda Supra 100 / 125","Honda","Ανά έκδοση","Ανά έκδοση","Ανά έκδοση","Υπάρχουν διαφορετικές εκδόσεις Supra και Supra X."],
+["Lifan 110","Lifan","Ανά έκδοση","Ανά έκδοση","Ανά έκδοση","Πολλές παραλλαγές κινητήρα."],
+["Lifan 125","Lifan","Ανά έκδοση","Ανά έκδοση","Ανά έκδοση","Πολλές παραλλαγές κινητήρα."],
+["Daytona Hobby 50 / 110 / 125","Daytona","Ανά έκδοση","Ανά έκδοση","Ανά έκδοση","Επιβεβαίωσε έκδοση και τυχόν μετατροπές."],
+["Yamaha Crypton R / T110","Yamaha","Ανά έκδοση","Ανά έκδοση","Ανά έκδοση","Διαφορετικές γενιές και αγορές."],
+["Honda Innova 125","Honda","125 cc","Ανά έκδοση","Ανά έκδοση","Υπάρχουν εκδόσεις καρμπυρατέρ και injection."],
+["Suzuki FX 125","Suzuki","125 cc","Προς επιβεβαίωση","Προς επιβεβαίωση","Απαιτείται ακριβές έτος και κωδικός."],
+["Honda C50 / C90","Honda","Ανά έκδοση","Ανά έκδοση","Ανά έκδοση","Πολλές γενιές και παραλλαγές."]
+];
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='saved')renderSaved();if(id==='engines')filterModels();window.scrollTo(0,0)}
+function num(id){return Number(document.getElementById(id).value)}
+function calculate(){
+ const b=num('bore'),s=num('stroke'),c=num('chamber'),gb=num('gbore'),gt=num('gthick'),d=num('deck'),p=num('piston');
+ const vals=[b,s,c,gb,gt,d,p];
+ if(vals.some(v=>!Number.isFinite(v))||b<=0||s<=0||c<=0||gb<=0||gt<0||d<0){alert('Έλεγξε τις μετρήσεις.');return}
+ const swept=Math.PI/4*b*b*s/1000, gasket=Math.PI/4*gb*gb*gt/1000, deck=Math.PI/4*b*b*d/1000, clearance=c+gasket+deck+p;
+ if(clearance<=0){alert('Ο συνολικός όγκος στο ΑΝΣ πρέπει να είναι θετικός.');return}
+ document.getElementById('cc').textContent=swept.toFixed(2)+' cc';
+ document.getElementById('gasketVol').textContent=gasket.toFixed(2)+' cc';
+ document.getElementById('clearanceVol').textContent=clearance.toFixed(2)+' cc';
+ document.getElementById('cr').textContent=((swept+clearance)/clearance).toFixed(2)+':1';
+ document.getElementById('calcResult').classList.remove('hidden');
+}
+function filterModels(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ document.getElementById('modelList').innerHTML=engines.filter(e=>e.join(' ').toLowerCase().includes(q)).map(e=>`<div class="model"><span class="pill">${e[1]}</span><h3 style="margin-top:8px">${e[0]}</h3><div class="row"><span>Κυβισμός</span><b>${e[2]}</b></div><div class="row"><span>Διάμετρος × διαδρομή</span><b>${e[3]}</b></div><div class="row"><span>Σχέση συμπίεσης</span><b>${e[4]}</b></div><p class="muted">${e[5]}</p></div>`).join('')||'<p class="muted">Δεν βρέθηκε μοντέλο.</p>';
+}
+function getSetups(){try{return JSON.parse(localStorage.getItem('mpe_setups')||'[]')}catch(e){return []}}
+function saveSetup(){
+ const name=document.getElementById('setupName').value.trim();if(!name){alert('Γράψε όνομα setup.');return}
+ const item={name,date:new Date().toLocaleDateString('el-GR'),bore:document.getElementById('bore').value,stroke:document.getElementById('stroke').value,chamber:document.getElementById('chamber').value,gbore:document.getElementById('gbore').value,gthick:document.getElementById('gthick').value,deck:document.getElementById('deck').value,piston:document.getElementById('piston').value};
+ const arr=getSetups();arr.unshift(item);localStorage.setItem('mpe_setups',JSON.stringify(arr));document.getElementById('setupName').value='';renderSaved();alert('Το setup αποθηκεύτηκε σε αυτή τη συσκευή.');
+}
+function renderSaved(){
+ const arr=getSetups();const el=document.getElementById('savedList');
+ el.innerHTML=arr.length?arr.map((x,i)=>`<div class="model"><h3>${escapeHtml(x.name)}</h3><small>${x.date} · ${x.bore} × ${x.stroke} mm · θάλαμος ${x.chamber} cc</small><button class="secondary" onclick="deleteSetup(${i})">Διαγραφή</button></div>`).join(''):'<p class="muted">Δεν υπάρχουν αποθηκευμένα setup.</p>';
+}
+function deleteSetup(i){const a=getSetups();a.splice(i,1);localStorage.setItem('mpe_setups',JSON.stringify(a));renderSaved()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+filterModels();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
